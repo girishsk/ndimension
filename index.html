@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hamming: n-Dimensional Space</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+</head>
+<body>
+<div id="graphic">
+
+  <div id="sections">
+
+    <section class="step" style="margin-bottom:200px">
+      <h1>n-Dimensional Space</h1>
+      <p class="byline">Dr. Richard Hamming &middot; Bell Labs &middot; Chapter 9</p>
+      <p>After 30 years of research at Bell Telephone Laboratories, Hamming realized all large engineering problems share a hidden geometry &mdash; one that our 3D intuitions completely fail to prepare us for.</p>
+    </section>
+
+    <section class="step">
+      <h2>30 Years at Bell Labs</h2>
+      <p>Hamming put his feet up and reflected: the large computing projects, the engineering systems &mdash; they all had something in common. <strong>Every design problem lives in a space of n-dimensions</strong>, where n is the number of independent parameters. We build 3D objects, but we design in much higher spaces.</p>
+    </section>
+
+    <section class="step">
+      <h2>You Already Live in 2D</h2>
+      <p>You think you live in three dimensions, but in many respects you live in <strong>two</strong>. Consider the fish in the sea: they go along the surface, or on the bottom &mdash; reducing things to two dimensions. <em>They cannot expect to find a mate if they wander the open ocean in three dimensions.</em></p>
+    </section>
+
+    <section class="step">
+      <h2>Airplanes at Airports</h2>
+      <p>If you want airplanes to hit each other, let them fly truly randomly in 3D. Instead, we assemble them near airports and put them in <strong>two-dimensional levels of flight</strong>. Reducing dimensionality is a survival strategy &mdash; in engineering and in life.</p>
+    </section>
+
+    <section class="step">
+      <h2>Pythagorean Distance in n-D</h2>
+      <p>In 3D, apply Pythagoras twice to the box diagonal (Figure 9.I). By symmetry this extends to n dimensions:</p>
+      <p class="formula"><strong>D&sup2; = &sum; x<sub>i</sub>&sup2;</strong></p>
+      <p>The formula is identical &mdash; only the sum extends further. This seems innocuous. It is not.</p>
+    </section>
+
+    <section class="step">
+      <h2>Planes and Spheres in n-D</h2>
+      <p>Planes in n-dimensional space are simply <strong>linear combinations of the x<sub>i</sub></strong>. A sphere about a point is <strong>all points at the fixed distance</strong> (the radius) from that point. These simple definitions have wildly surprising consequences in high dimensions.</p>
+    </section>
+
+    <section class="step">
+      <h2>Why Logarithms? ln(n!)</h2>
+      <p>To compute the volume of an n-sphere we need Stirling&rsquo;s approximation for n!. A product like n! is hard to handle, so we take the logarithm:</p>
+      <p class="formula"><strong>ln(n!) = ln(1) + ln(2) + &hellip; + ln(n) = &sum; ln k</strong></p>
+      <p>Sums remind us of integrals. So we start with &int;&nbsp;ln x&nbsp;dx.</p>
+    </section>
+
+    <section class="step">
+      <h2>Integration by Parts</h2>
+      <p>Pick U&nbsp;=&nbsp;ln x, dV&nbsp;=&nbsp;dx. Integrating by parts:</p>
+      <p class="formula">&int;<sub>1</sub><sup>n</sup> ln x dx = [x&thinsp;ln x &minus; x]<sub>1</sub><sup>n</sup> = n&middot;ln n &minus; n + 1</p>
+      <p>This exact integral gives the dominant terms of ln(n!). The remaining piece comes from the trapezoid correction.</p>
+    </section>
+
+    <section class="step">
+      <h2>The Trapezoid Rule (Fig. 9.II)</h2>
+      <p>Applying the trapezoid rule to approximate the integral by the discrete sum &mdash; each trapezoid captures the area between consecutive integer points on the ln(x) curve. The result:</p>
+      <p class="formula">&sum; ln k &asymp; n&thinsp;ln n &minus; n + 1 + &frac12; ln n</p>
+      <p class="scroll-hint">&darr; Scroll to see trapezoids appear</p>
+    </section>
+
+    <section class="step">
+      <h2>Stirling&rsquo;s Formula</h2>
+      <p>Taking the exponential of both sides and evaluating the constant C (which equals &radic;(2&pi;) at infinity):</p>
+      <p class="formula"><strong>n! &sim; n<sup>n</sup> &middot; e<sup>&minus;n</sup> &middot; &radic;(2&pi;n)</strong></p>
+      <p>One of the great formulas of mathematics. The constant &radic;(2&pi;)&nbsp;&asymp;&nbsp;2.5066 comes from the limiting error of the trapezoid approximation.</p>
+    </section>
+
+    <section class="step">
+      <h2>Stirling Accuracy Table</h2>
+      <p>The ratio Stirling(n)/n! approaches 1 rapidly. By n&nbsp;=&nbsp;10 the error is below 1%. But the <em>absolute</em> difference grows &mdash; just like f(n)&nbsp;=&nbsp;n&nbsp;+&nbsp;&radic;n has limit-ratio 1 with g(n)&nbsp;=&nbsp;n, yet f&minus;g&nbsp;=&nbsp;&radic;n grows without bound.</p>
+    </section>
+
+    <section class="step">
+      <h2>Extending to Real Numbers: &Gamma;(n)</h2>
+      <p>Factorials are only defined for integers. Euler&rsquo;s Gamma function extends them to all positive reals:</p>
+      <p class="formula">&Gamma;(n) = &int;<sub>0</sub><sup>&infin;</sup> x<sup>n&minus;1</sup> e<sup>&minus;x</sup> dx</p>
+      <p>Key property: <strong>&Gamma;(n) = (n&minus;1)&Gamma;(n&minus;1)</strong>, so &Gamma;(n+1) = n! for positive integers. We need &Gamma;(&frac12;).</p>
+    </section>
+
+    <section class="step">
+      <h2>&Gamma;(&frac12;) = &radic;&pi;</h2>
+      <p>Substituting x&nbsp;=&nbsp;t&sup2; into &Gamma;(&frac12;) gives the Gaussian integral. Let I&nbsp;=&nbsp;&int; e<sup>&minus;t&sup2;</sup>&thinsp;dt from &minus;&infin; to +&infin;. Then I&sup2;&nbsp;=&nbsp;&int;&int;&nbsp;e<sup>&minus;x&sup2;&minus;y&sup2;</sup>&thinsp;dx&thinsp;dy, and converting to polar coordinates yields I&sup2;&nbsp;=&nbsp;&pi;.</p>
+      <p class="formula"><strong>&Gamma;(&frac12;) = &radic;&pi; &asymp; 1.77245</strong></p>
+    </section>
+
+    <section class="step">
+      <h2>Volume of an n-Sphere = C<sub>n</sub>r<sup>n</sup></h2>
+      <p>By dimensional reasoning, the volume of an n-dimensional ball must be C<sub>n</sub>&middot;r<sup>n</sup>. The same Gaussian polar trick that gave us &Gamma;(&frac12;) derives:</p>
+      <p class="formula">C<sub>n</sub> = &pi;<sup>n/2</sup> / &Gamma;(n/2 + 1)</p>
+      <p>C<sub>2</sub>&nbsp;=&nbsp;&pi; (disk area), C<sub>3</sub>&nbsp;=&nbsp;4&pi;/3 (ball volume). Doubling r multiplies volume by 2<sup>n</sup>.</p>
+    </section>
+
+    <section class="step">
+      <h2>C<sub>n</sub> Peaks at n = 5, Then Vanishes</h2>
+      <p>Using C<sub>n</sub> = (2&pi;/n)&middot;C<sub>n&minus;2</sub>, the unit-sphere volume coefficient <em>increases</em> until n&nbsp;=&nbsp;5, then <strong>decreases to zero</strong>:</p>
+      <p class="formula">C<sub>5</sub> = 8&pi;&sup2;/15 &asymp; 5.264 &nbsp;(maximum)</p>
+      <p>For even dimensions 2k: C<sub>2k</sub> = &pi;<sup>k</sup>/k! &rarr; 0. The unit sphere in 10-D has <em>less</em> volume than in 5-D.</p>
+      <p class="scroll-hint">&darr; Scroll to see bars grow</p>
+    </section>
+
+    <section class="step">
+      <h2>Volume Collapses to Zero</h2>
+      <p>For any fixed radius r, C<sub>n</sub>&middot;r<sup>n</sup> &rarr; 0 as n &rarr; &infin;. No matter how large the radius:</p>
+      <p class="formula">C<sub>n</sub>r<sup>n</sup> = (&pi;r&sup2;)<sup>k</sup> / k! &rarr; 0 as k &rarr; &infin;</p>
+      <p>All the &ldquo;room&rdquo; migrates to thin shells near the surface.</p>
+    </section>
+
+    <section class="step">
+      <h2>All Volume Lives Near the Surface</h2>
+      <p>The fraction of volume in the outer &epsilon;-shell (inner radius r(1&minus;&epsilon;)) is exactly:</p>
+      <p class="formula"><strong>1 &minus; (1 &minus; &epsilon;)<sup>n</sup></strong></p>
+      <p>Set &epsilon;&nbsp;=&nbsp;&frac12;: at n&nbsp;=&nbsp;2 the outer half holds 75%. At n&nbsp;=&nbsp;5: 97%. At n&nbsp;=&nbsp;10: 99.9%. <em>The interior is empty.</em></p>
+      <p class="scroll-hint">&darr; Scroll to drain the interior</p>
+    </section>
+
+    <section class="step">
+      <h2>Design Lives on the Surface</h2>
+      <p>Hamming&rsquo;s engineering conclusion: <strong>&ldquo;The optimal design will be on the surface and will not be inside.&rdquo;</strong> The calculus methods taught in courses are usually inappropriate for high-dimensional optimization. Generally, the best design pushes one or more parameters to their extremes &mdash; you are on the boundary of the feasible region.</p>
+    </section>
+
+    <section class="step">
+      <h2>Diagonal &rarr; Perpendicular: cos&theta;&nbsp;=&nbsp;1/&radic;n</h2>
+      <p>The diagonal of an n-cube makes an angle &theta; with each axis where:</p>
+      <p class="formula">cos&thinsp;&theta; = 1/&radic;n &rarr; 0 &nbsp;&rArr;&nbsp; &theta; &rarr; 90&deg;</p>
+      <p>n=2: 45&deg;. &nbsp;n=10: 71.6&deg;. &nbsp;n=100: 84.3&deg;. &nbsp;n&rarr;&infin;: 90&deg;. <strong>The diagonal becomes nearly perpendicular to every axis.</strong></p>
+      <p class="scroll-hint">&darr; Scroll to rotate toward 90&deg;</p>
+    </section>
+
+    <section class="step">
+      <h2>2<sup>n</sup> Almost-Perpendicular Lines</h2>
+      <p>Using coordinates (&plusmn;1, &plusmn;1, &hellip;, &plusmn;1) there are 2<sup>n</sup> diagonal directions. For any two, the dot product is a sum of random &plusmn;1&rsquo;s divided by n. By the <strong>weak law of large numbers</strong>, this approaches 0 almost surely. At n&nbsp;=&nbsp;10: <strong>1024 lines, all nearly perpendicular.</strong></p>
+      <p class="scroll-hint">&darr; Scroll to reveal more lines</p>
+    </section>
+
+    <section class="step">
+      <h2>Dot Product from Law of Cosines (Fig. 9.III)</h2>
+      <p>From the law of cosines: C&sup2;&nbsp;=&nbsp;X&sup2;&nbsp;+&nbsp;Y&sup2;&nbsp;&minus;&nbsp;2XY cos&theta;. But also C&sup2;&nbsp;=&nbsp;&sum;(x<sub>k</sub>&minus;y<sub>k</sub>)&sup2;&nbsp;=&nbsp;X&sup2;&nbsp;+&nbsp;Y&sup2;&nbsp;&minus;&nbsp;2&sum;x<sub>k</sub>y<sub>k</sub>. Comparing:</p>
+      <p class="formula">cos&thinsp;&theta; = &sum; x<sub>k</sub>y<sub>k</sub> / (X&middot;Y)</p>
+      <p>Hamming re-derives this so you <em>know</em> it, not just remember it.</p>
+    </section>
+
+    <section class="step">
+      <h2>The Four-Circle Setup (Fig. 9.IV)</h2>
+      <p>Begin with a 4&times;4 square. Place unit circles in the four corners, each touching two walls and the adjacent circles. Place the largest possible circle at the center, touching all four corner circles. In 2D:</p>
+      <p class="formula">r<sub>2</sub> = &radic;2 &minus; 1 &asymp; 0.414</p>
+    </section>
+
+    <section class="step">
+      <h2>r<sub>n</sub> = &radic;n &minus; 1</h2>
+      <p>In n dimensions: 2<sup>n</sup> unit spheres in corners of a cube. Center is at distance &radic;n from each corner. The inner sphere must not overlap corner spheres (radius 1):</p>
+      <p class="formula"><strong>r<sub>n</sub> = &radic;n &minus; 1</strong></p>
+      <p>n=2: 0.41 &nbsp;|&nbsp; n=3: 0.73 &nbsp;|&nbsp; n=4: 1.00 &nbsp;|&nbsp; n=9: 2.00</p>
+      <p class="scroll-hint">&darr; Scroll to grow the inner sphere</p>
+    </section>
+
+    <section class="step">
+      <h2>r<sub>10</sub> &gt; 2: The Sphere Escapes!</h2>
+      <p class="formula">r<sub>10</sub> = &radic;10 &minus; 1 &asymp; 2.162</p>
+      <p>The cube extends only to &plusmn;2. The inner sphere &mdash; convex, touching all 1024 corner spheres on the inside &mdash; <strong>reaches outside the surrounding cube.</strong> Impossible to visualize in 3D. Purely a high-dimensional phenomenon.</p>
+    </section>
+
+    <section class="step">
+      <h2>L<sub>1</sub>: Manhattan Distance (Fig. 9.V)</h2>
+      <p>The <strong>L<sub>1</sub> metric</strong> uses sum of absolute differences:</p>
+      <p class="formula">d<sub>1</sub>(x,y) = &sum; |x<sub>i</sub> &minus; y<sub>i</sub>|</p>
+      <p>In L<sub>1</sub>, the &ldquo;circle&rdquo; is a <strong>diamond</strong>. In computing this is called <em>Hamming distance</em> &mdash; the count of positions where two bit-strings differ.</p>
+    </section>
+
+    <section class="step">
+      <h2>L<sub>&infin;</sub>: Chebyshev Distance (Fig. 9.VI)</h2>
+      <p>The <strong>L<sub>&infin;</sub> metric</strong> takes the maximum coordinate difference:</p>
+      <p class="formula">d<sub>&infin;</sub>(x,y) = max |x<sub>i</sub> &minus; y<sub>i</sub>|</p>
+      <p>In L<sub>&infin;</sub>, the &ldquo;circle&rdquo; is a <strong>square</strong>. In the four-circle paradox, the inner sphere in L<sub>&infin;</sub> has radius 0 in all dimensions &mdash; it collapses completely.</p>
+    </section>
+
+    <section class="step">
+      <h2>Four Axioms of a Metric</h2>
+      <p>Any valid metric D(x,y) must satisfy:<br>
+         <strong>1.</strong> D(x,y) &ge; 0 &nbsp;(non-negative)<br>
+         <strong>2.</strong> D(x,y) = 0 iff x = y &nbsp;(identity)<br>
+         <strong>3.</strong> D(x,y) = D(y,x) &nbsp;(symmetry)<br>
+         <strong>4.</strong> D(x,y) + D(y,z) &ge; D(x,z) &nbsp;(triangle inequality)</p>
+      <p>L<sub>1</sub>, L<sub>2</sub>, L<sub>&infin;</sub>, and Hamming distance all satisfy these.</p>
+    </section>
+
+    <section class="step">
+      <h2>Which Metric to Use?</h2>
+      <p><strong>L<sub>2</sub>:</strong> Physical measurements, least-squares, physics.<br>
+         <strong>L<sub>&infin;</sub>:</strong> Maximum single difference &mdash; best for intellectual comparisons. When you distinguish two ideas, focus on the dimension they differ most.<br>
+         <strong>L<sub>1</sub>:</strong> Count of differences &mdash; increasingly important in AI and pattern identification where sum-of-squares distorts.</p>
+    </section>
+
+    <section class="step">
+      <h2>Design Space Is Messy</h2>
+      <p>In real complex design, the space is <strong>&ldquo;a mess of bits and pieces&rdquo;</strong> &mdash; with different metrics applying in different coordinate directions simultaneously. L<sub>2</sub> for some parameters, L<sub>&infin;</sub> for others, L<sub>1</sub> for others. Yet it is here, in this tangled high-dimensional space, that design actually occurs. This is where you must search.</p>
+    </section>
+
+    <section class="step">
+      <h2>The Prepared Mind</h2>
+      <p>Hamming&rsquo;s closing: you had better develop an improved feeling for n-dimensional space by thinking about everything presented here, until you begin to see how these results can be true.</p>
+      <p><em>&ldquo;Else you will be in trouble the next time you get into a complex design problem.&rdquo;</em></p>
+      <p>n-dimensional space is not an abstraction. <strong>It is where design actually happens.</strong></p>
+    </section>
+
+  </div><!-- #sections -->
+
+  <div id="vis">
+    <svg viewBox="0 0 660 500" xmlns="http://www.w3.org/2000/svg">
+      <!-- Permanent dark background -->
+      <rect x="0" y="0" width="660" height="500" fill="#0a0a14"/>
+      <!-- Scene groups are injected here by scene-loader.js -->
+    </svg>
+  </div>
+
+</div><!-- #graphic -->
+
+<!-- Libraries -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="js/scrolling-lib/scroller.js"></script>
+<script src="js/scrolling-lib/scrollerDisplay.js"></script>
+<script src="js/scrolling-lib/scrollerAddOns.js"></script>
+
+<!-- Scene definitions (each adds to window._scenes) -->
+<script src="js/scenes/part1.js"></script>
+<script src="js/scenes/part2.js"></script>
+<script src="js/scenes/part3.js"></script>
+<script src="js/scenes/part4.js"></script>
+<script src="js/scenes/part5.js"></script>
+<script src="js/scenes/part6.js"></script>
+
+<!-- Inject scenes into SVG -->
+<script src="js/scene-loader.js"></script>
+
+<!-- Animation conductor -->
+<script src="js/conductor.js"></script>
+</body>
+</html>
